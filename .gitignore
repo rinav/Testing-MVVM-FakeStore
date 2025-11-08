@@ -1,0 +1,44 @@
+# Gradle
+.gradle/
+build/
+!gradle-wrapper.jar   # keep wrapper JAR in version control
+gradle-app.setting
+
+.kotlin/errors
+
+# Local environment
+local.properties
+*.env
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Android Studio specifics
+.idea/caches/
+.idea/libraries/
+.idea/modules.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/workspace.xml
+.idea/gradle.xml
+.idea/misc.xml
+.idea/runConfigurations.xml
+
+.idea/
+!.idea/codeStyles/Project.xml
+*.iml
+
+# Generated files
+generated/
+*.class
+
+# Kotlin/Java build outputs
+out/
+
+# Crashlytics / Analytics keys
+fabric.properties
+crashlytics.properties
+
+# Misc
+*.orig
