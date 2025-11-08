@@ -4,8 +4,9 @@ import dev.rinav.testingmvvm.fakestore.api.ProductsAPI
 import dev.rinav.testingmvvm.fakestore.model.ProductListItem
 import dev.rinav.testingmvvm.fakestore.utils.NetworkResult
 
-class ProductRepository(private val productsAPI: ProductsAPI) {
-
+class ProductRepository(
+    private val productsAPI: ProductsAPI
+) {
     suspend fun getProducts(): NetworkResult<List<ProductListItem>> {
         val response = productsAPI.getProducts()
         return if (response.isSuccessful) {
