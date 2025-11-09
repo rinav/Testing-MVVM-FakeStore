@@ -17,7 +17,7 @@ class StoreHomeViewModel(
     val products: LiveData<NetworkResult<List<ProductListItem>>>
         get() = _products
 
-    fun getProducts(){
+    fun getProducts() {
         viewModelScope.launch {
             val result = repository.getProducts()
             _products.postValue(result)
