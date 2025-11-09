@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "title": "Bag",
+    "description": "Super Bag",
+    "price": 5.0,
+    "image": "https://example.com/item/1",
+    "category": "personal"
+  },
+  {
+    "id": 2,
+    "title": "laptop",
+    "description": "business laptop",
+    "price": 5.0,
+    "image": "https://example.com/item/2",
+    "category": "business"
+  }
+]

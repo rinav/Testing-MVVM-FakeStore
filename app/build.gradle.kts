@@ -80,7 +80,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     // Mock server for testing
-    testImplementation(libs.mockwebserver)
+    testImplementation(libs.okhttp.mockWebServer)
 
     // Mockito for mocking in tests
     testImplementation(libs.mockito.core)
