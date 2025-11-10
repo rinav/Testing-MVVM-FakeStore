@@ -4,12 +4,15 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
 import dev.rinav.testingmvvm.fakestore.model.ProductListItem
 import dev.rinav.testingmvvm.fakestore.repository.ProductRepository
 import dev.rinav.testingmvvm.fakestore.utils.NetworkResult
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class StoreHomeViewModel(
+@HiltViewModel
+class StoreHomeViewModel @Inject constructor(
     private val repository: ProductRepository
 ) : ViewModel() {
 
