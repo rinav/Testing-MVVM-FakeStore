@@ -3,20 +3,21 @@ package dev.rinav.testingmvvm.fakestore.storehome
 import android.os.Bundle
 import android.util.Log
 import android.widget.ProgressBar
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import dagger.hilt.android.AndroidEntryPoint
 import dev.rinav.testingmvvm.fakestore.R
-import dev.rinav.testingmvvm.fakestore.StoreApplication
 import dev.rinav.testingmvvm.fakestore.adapter.ProductAdapter
 import dev.rinav.testingmvvm.fakestore.utils.NetworkResult
 
+@AndroidEntryPoint
 class StoreHomeActivity : AppCompatActivity(R.layout.activity_store_home) {
+    private val mainViewModel: StoreHomeViewModel by viewModels()
 
-    lateinit var mainViewModel: StoreHomeViewModel
     lateinit var recyclerView: RecyclerView
     lateinit var loadingIndicator: ProgressBar
     lateinit var adapter: ProductAdapter
@@ -28,12 +29,6 @@ class StoreHomeActivity : AppCompatActivity(R.layout.activity_store_home) {
 
         recyclerView = findViewById(R.id.rvProductList)
         recyclerView.layoutManager = GridLayoutManager(this, 2)
-
-        val repository = (application as StoreApplication).productRepository
-        mainViewModel = ViewModelProvider(
-            this,
-            StoreHomeViewModelFactory(repository)
-        ).get(StoreHomeViewModel::class.java)
 
         mainViewModel.getProducts()
 
