@@ -1,6 +1,7 @@
 package dev.rinav.testingmvvm.fakestore.repository
 
 import dev.rinav.testingmvvm.fakestore.api.ProductsAPI
+import dev.rinav.testingmvvm.fakestore.di.IoDispatcher
 import dev.rinav.testingmvvm.fakestore.model.ProductListItem
 import dev.rinav.testingmvvm.fakestore.utils.NetworkResult
 import kotlinx.coroutines.CoroutineDispatcher
@@ -9,7 +10,7 @@ import kotlinx.coroutines.withContext
 
 class ProductRepository(
     private val productsAPI: ProductsAPI,
-    private val ioDispatcher: CoroutineDispatcher
+    @param:IoDispatcher private val ioDispatcher: CoroutineDispatcher
 ) {
     suspend fun getProducts(): NetworkResult<List<ProductListItem>> = withContext(ioDispatcher) {
         NetworkResult.Loading<Unit>()
