@@ -23,7 +23,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            //resValue("string", "clear_text_config", "true")
+        }
         release {
+            //resValue("string", "clear_text_config", "false")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -96,6 +100,7 @@ dependencies {
 
     // Mock server for testing
     testImplementation(libs.okhttp.mockWebServer)
+    androidTestImplementation(libs.okhttp.mockWebServer)
 
     // Mockito for mocking in tests
     testImplementation(libs.mockito.core)

@@ -129,7 +129,5 @@ class ProductsAPITest {
             Assert.assertEquals(true, result is NetworkResult.Success)
             Assert.assertEquals(2, result.data?.size)
             Assert.assertEquals("Bag", result.data?.get(0)?.title)
-
         }
-
 }
